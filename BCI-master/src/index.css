@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-navy: #0b1628;
+  --color-navy-light: #132036;
+  --color-navy-mid: #1a2d4a;
+  --color-surface: #1e3352;
+  --color-surface-light: #243d5e;
+  --color-amber: #f5a623;
+  --color-amber-light: #ffd080;
+  --color-amber-dark: #d4891a;
+  --color-green: #34d399;
+  --color-green-dark: #059669;
+  --color-red: #ef4444;
+  --color-red-light: #fca5a5;
+  --color-yellow: #fbbf24;
+  --color-yellow-dark: #d97706;
+  --color-white: #ffffff;
+
+  /* Text Colors */
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+
+  /* Borders & Overlays */
+  --color-border: #1e3a5f;
+  --color-border-light: #2a4a6e;
+  --color-overlay: rgba(11, 22, 40, 0.85);
+  --color-card-bg: rgba(30, 51, 82, 0.6);
+
+  /* Feedback Backgrounds */
+  --color-success-bg: rgba(52, 211, 153, 0.12);
+  --color-warning-bg: rgba(251, 191, 36, 0.12);
+  --color-danger-bg: rgba(239, 68, 68, 0.12);
+
+    @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  --animate-shake: shake 0.5s ease-in-out;
+}
+
+@layer base {
+  body {
+    @apply bg-navy text-text-primary antialiased;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+}
+
+@layer components {
+  .pulse-animation {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(1.15); }
+}
+
+@keyframes scan {
+  0% { top: 10%; opacity: 0; }
+  50% { opacity: 1; }
+  100% { top: 90%; opacity: 0; }
+}
+
+.animate-scan {
+  animation: scan 2s ease-in-out infinite;
+}
+
+/* KILL DEFAULT EYE ICON IN ALL BROWSERS */
+
+/* Chrome, Edge, Safari */
+input::-webkit-reveal,
+input::-webkit-clear-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Specific for password fields */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none !important;
+}
+
+/* Center fix: Ensure no hidden padding is added by the browser */
+input.hide-password-toggle {
+  padding-right: 0 !important;
+  padding-inline-end: 0 !important;
+}
+
+/* Forces the date input's internal labels to be uppercase */
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  text-transform: uppercase;
+}
+
+* {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Hide the default calendar icon in Firefox */
+input[type="date"] {
+    position: relative;
+}
